@@ -1,7 +1,5 @@
-Based on the n8n workflow file you provided, here is a comprehensive README.md file tailored for a GitHub repository.
-I have designed this to be professional and ready to copy-paste. It includes setup instructions, a breakdown of the logic, and a security warning regarding the hardcoded API key found in your configuration node.
-________________________________________
 Intelligent Document Processing with n8n & Gemini AI
+
 This repository contains an advanced Intelligent Document Processing (IDP) workflow built for n8n.
 The pipeline automatically ingests documents from Google Drive, utilizes Google Gemini to analyze and classify content (Invoices, Contracts, etc.), and routes the data to appropriate platforms (Google Sheets, Notion, Telegram) before emailing a summary to stakeholders.
 🚀 Features
