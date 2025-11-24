@@ -1,176 +1,167 @@
-Intelligent Document Processing with n8n & Gemini AI
+# Intelligent Document Processing with n8n & Gemini AI
 
-This repository contains a production-grade Intelligent Document Processing (IDP) workflow built for n8n.
-The system automatically ingests documents from Google Drive, analyzes and classifies them using Google Gemini, and routes extracted data to downstream systems such as Google Sheets, Notion, Telegram, and Email.
+This repository contains a production-grade Intelligent Document Processing (IDP) workflow built for n8n. The system automatically ingests documents from Google Drive, analyzes and classifies them using Google Gemini, and routes extracted data to downstream systems such as Google Sheets, Notion, Telegram, and Email.
 
-Features
-1. Automated Document Ingestion
+---
 
-Watches a specific Google Drive folder for new files
+## Features
 
-Downloads and extracts text automatically
+### 1. Automated Document Ingestion
 
-2. AI-Powered Document Intelligence
+* Watches a specific Google Drive folder for new files
+* Downloads and extracts text automatically
+
+### 2. AI-Powered Document Intelligence
 
 Powered by Google Gemini (Flash):
 
-Document Type Classification (Invoice, Contract, Report, etc.)
+* Document type classification (Invoice, Contract, Report, etc.)
+* Priority detection (High, Medium, Low)
+* Key entity extraction (dates, parties, monetary amounts)
+* Sentiment and risk analysis
+* Structured JSON output
 
-Priority Detection (High, Medium, Low)
+### 3. Smart Routing Logic
 
-Key Entity Extraction (dates, parties, monetary amounts)
+* Financial documents → Logged into Google Sheets
+* Contracts → Added as new pages to a Notion database
+* High-priority items → Sent as instant Telegram alerts
 
-Sentiment and Risk Analysis
+### 4. Automated Executive Summary
 
-Structured JSON output
+* AI-generated human-readable summary
+* Delivered via email to stakeholders
 
-3. Smart Routing Logic
+---
 
-Financial Documents → Logged into Google Sheets
+## Workflow Architecture
 
-Contracts → Added as new pages to a Notion database
+The workflow consists of four stages:
 
-High-priority items → Telegram instant alert
+### 1. Ingestion
 
-4. Automated Executive Summary
+* Monitor Google Drive
+* Download file
+* Extract text
 
-AI-generated human-readable summary
+### 2. Intelligence
 
-Delivered via email to stakeholders
+* Send extracted text to Gemini
+* Parse structured JSON
+* Validate extracted fields
 
-Workflow Architecture
-
-The workflow contains four stages:
-
-1. Ingestion
-
-Monitor Google Drive
-
-Download file
-
-Extract text
-
-2. Intelligence
-
-Send extracted text to Gemini
-
-Parse structured JSON
-
-Validate extracted fields
-
-3. Routing & Actions
+### 3. Routing and Actions
 
 Conditional branching based on:
 
-documentType
-
-priority
+* documentType
+* priority
 
 Actions include:
 
-Update Google Sheets
+* Update Google Sheets
+* Create Notion pages
+* Push Telegram alerts
 
-Create Notion pages
+### 4. Notifications
 
-Push Telegram alerts
+* Merge all branches
+* Generate executive summary
+* Send email to stakeholders
 
-4. Notifications
+---
 
-Merge all branches
-
-Generate executive summary
-
-Send email to stakeholders
-
-Prerequisites
+## Prerequisites
 
 You must configure the following services:
 
-Google Cloud Platform
+### Google Cloud Platform
 
-Drive API enabled
+* Drive API enabled
+* Generative Language (Gemini / PaLM) API enabled
+* API Key or OAuth2 credentials
 
-Generative Language (Gemini / PaLM) API enabled
+### Google Sheets
 
-API Key / OAuth2 credentials
+* Spreadsheet prepared with required fields
 
-Google Sheets
+### Notion
 
-Spreadsheet prepared with required fields
+* Integration token
+* Database shared with integration
 
-Notion
+### Telegram
 
-Integration token
+* Bot token
+* Chat ID
 
-Database shared with integration
+### SMTP
 
-Telegram
+* SMTP server credentials for summary emails
 
-Bot Token
+---
 
-Chat ID
-
-SMTP
-
-SMTP server credentials for summary emails
-
-Configuration
+## Configuration
 
 After importing the workflow into n8n, update the following nodes:
 
-Node Name	Field to Update	Description
-Watch Uploads Folder	Folder ID	Google Drive folder to monitor
-Workflow Config	stakeholderEmail	Email to receive summaries
-Save Financial Data	Document ID	Your Google Sheet ID
-Save Contract to Notion	Database ID	Your Notion DB ID
-Send High Priority Alert	Chat ID	Telegram Chat ID
-Required Credentials in n8n
+| Node Name                | Field to Update  | Description                    |
+| ------------------------ | ---------------- | ------------------------------ |
+| Watch Uploads Folder     | Folder ID        | Google Drive folder to monitor |
+| Workflow Config          | stakeholderEmail | Email to receive summaries     |
+| Save Financial Data      | Document ID      | Google Sheet ID                |
+| Save Contract to Notion  | Database ID      | Notion database ID             |
+| Send High Priority Alert | Chat ID          | Telegram Chat ID               |
 
-Make sure these credentials exist and are connected:
+### Required Credentials in n8n
 
-Google Drive OAuth2
+Ensure these credentials exist and are connected:
 
-Google Gemini (PaLM) API
+* Google Drive OAuth2
+* Google Gemini (PaLM) API
+* Google Sheets OAuth2
+* Notion API
+* Telegram API
+* SMTP account
 
-Google Sheets OAuth2
+---
 
-Notion API
+## Installation and Setup
 
-Telegram API
+1. Clone the repository:
 
-SMTP Account
+   ```bash
+   git clone https://github.com/<your-username>/<repo-name>.git
+   ```
+2. Open your n8n dashboard.
+3. Import the file:
 
-Installation & Setup
+   ```
+   Intelligent Document Processing (Vision & Routing Fixed).json
+   ```
+4. Re-select or update credentials as required.
+5. Activate the workflow.
 
-Clone the repo:
+---
 
-git clone https://github.com/<your-username>/<repo-name>.git
+## Folder Structure
 
-
-Open your n8n dashboard
-
-Import:
-
-Intelligent Document Processing (Vision & Routing Fixed).json
-
-
-Re-select or update credentials if required
-
-Activate the workflow
-
-Folder Structure
+```
 /
 ├── workflows/
 │   └── Intelligent Document Processing (Vision & Routing Fixed).json
 ├── README.md
 └── assets/
+```
 
-Roadmap
+---
 
-Add OCR fallback for low-quality scans
+## Roadmap
 
-Add Slack / Teams integration
+* Add OCR fallback for low-quality scans
+* Add Slack or Microsoft Teams integration
+* Add database persistence (Postgres or MySQL)
+* Add fine-tuned document taxonomy model
 
-Add database persistence (Postgres / MySQL)
+---
 
-Add fine-tuned document taxonomy model
