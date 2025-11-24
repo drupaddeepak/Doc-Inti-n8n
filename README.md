@@ -164,4 +164,5 @@ Ensure these credentials exist and are connected:
 * Add fine-tuned document taxonomy model
 
 ---
+<img width="1781" height="536" alt="image" src="https://github.com/user-attachments/assets/9fe72b1b-0ab7-47eb-89a6-71a00644c9bb" />
 
